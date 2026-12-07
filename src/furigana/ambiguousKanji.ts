@@ -38,6 +38,14 @@ export const ambiguousKanji: Record<string, AmbiguousReading[]> = {
     { readingOutput: '身体（からだ）', count: 1, note: '波乗りジョニー' },
     { readingOutput: '身体（しんたい）', count: 0 },
   ],
+  彷徨: [
+    { readingOutput: '彷徨（さまよ）う', count: 1, note: '波乗りジョニー' },
+    { readingOutput: '彷徨（ほうこう）う', count: 0 },
+  ],
+  水面: [
+    { readingOutput: '水面（みなも）', count: 1, note: '波乗りジョニー' },
+    { readingOutput: '水面（すいめん）', count: 0 },
+  ],
 };
 
 /**
