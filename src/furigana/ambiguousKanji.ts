@@ -46,6 +46,10 @@ export const ambiguousKanji: Record<string, AmbiguousReading[]> = {
     { readingOutput: '水面（みなも）', count: 1, note: '波乗りジョニー' },
     { readingOutput: '水面（すいめん）', count: 0 },
   ],
+  二人: [
+    { readingOutput: '二人（ふたり）', count: 1 },
+    { readingOutput: '二（に）人（にん）', count: 0 },
+  ],
 };
 
 /**
