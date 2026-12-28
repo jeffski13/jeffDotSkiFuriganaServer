@@ -50,6 +50,10 @@ export const ambiguousKanji: Record<string, AmbiguousReading[]> = {
     { readingOutput: '二人（ふたり）', count: 1 },
     { readingOutput: '二（に）人（にん）', count: 0 },
   ],
+  僕等: [
+    { readingOutput: '僕等（ぼくら）', count: 1, note: '夏色' },
+    { readingOutput: '僕（ぼく）等（とう）', count: 0 },
+  ],
 };
 
 /**
