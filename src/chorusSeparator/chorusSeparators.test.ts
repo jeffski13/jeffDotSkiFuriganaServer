@@ -94,9 +94,13 @@ test('insertChorusSeparators also splits an oversized instance of the repeated b
   ]);
 });
 
-test('insertChorusSeparators returns the input unchanged when no line repeats', () => {
+test('insertChorusSeparators adds a separator at the beginning when no line repeats', () => {
   const lines = ['一行目', '二行目', '三行目'];
-  assert.deepEqual(insertChorusSeparators(lines), lines);
+  assert.deepEqual(insertChorusSeparators(lines), [CHORUS_SEPARATOR, ...lines]);
+});
+
+test('insertChorusSeparators returns an empty array for empty input', () => {
+  assert.deepEqual(insertChorusSeparators([]), []);
 });
 
 test('insertChorusSeparators wraps every occurrence when the same line wins both roles, but never at the very start or end', () => {
@@ -235,7 +239,7 @@ test('insertChorusSeparators treats lines as the same when they only differ by s
   assert.deepEqual(result, ['サビ', CHORUS_SEPARATOR, 'verse', CHORUS_SEPARATOR, 'サ ビ']);
 });
 
-test('insertChorusSeparators never places a separator as the very first or very last element', () => {
+test('insertChorusSeparators never places a separator as the very first or very last element when one exists elsewhere', () => {
   const lines = ['サビ', 'verse1', 'サビ', 'verse2', 'サビ'];
   const result = insertChorusSeparators(lines);
   assert.notEqual(result[0], CHORUS_SEPARATOR);
@@ -494,10 +498,11 @@ test('insertChorusSeparators does not add a separator above a pair occurrence wi
 
 test('insertChorusSeparators does not add a separator when a repeated line pair only occurs once', () => {
   // PAIRA/PAIRB only appears once, so it does not meet the "at least two
-  // instances of the pair" threshold and is left untouched, even though it
-  // sits far from any separator.
+  // instances of the pair" threshold and gets no separator of its own, even
+  // though it sits far from any separator. The only separator is the fallback
+  // one at the beginning.
   const lines = ['f1', 'f2', 'f3', 'f4', 'f5', 'PAIRA', 'PAIRB', 'g1', 'g2', 'g3', 'g4', 'g5'];
-  assert.deepEqual(insertChorusSeparators(lines), lines);
+  assert.deepEqual(insertChorusSeparators(lines), [CHORUS_SEPARATOR, ...lines]);
 });
 
 test('insertChorusSeparators collapses adjacent separators into one', () => {
