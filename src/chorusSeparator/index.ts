@@ -37,8 +37,8 @@ const hasRepeatedLine = (values: string[]): boolean => {
  * The top and bottom winners are never the same line, unless the bottom
  * winner is the only line that repeats at all - in that case it wins
  * both roles and gets wrapped above and below. Blank/whitespace-only
- * lines are ignored when counting repeats. If no line repeats, the
- * input is returned as-is. No separator is ever inserted at the very
+ * lines are ignored when counting repeats. If no line repeats, no
+ * boundaries are marked. These passes never leave a separator at the very
  * beginning or the very end of the output, even if the top or bottom
  * winner's first/last occurrence is the first/last line.
  *
@@ -85,8 +85,20 @@ const hasRepeatedLine = (values: string[]): boolean => {
  * Throughout, lines are compared for similarity with all whitespace
  * stripped out, so two lines that differ only in spacing are treated as
  * the same line - the original spacing is preserved in the output.
+ *
+ * If the output still contains no separator once all of the above is done,
+ * a single one is added at the very beginning. Empty input stays empty.
  */
 export const insertChorusSeparators = (lines: string[]): string[] => {
+  const result = markRepeatedBlocks(lines);
+  if (result.length === 0 || result.includes(CHORUS_SEPARATOR)) {
+    return result;
+  }
+  return [CHORUS_SEPARATOR, ...result];
+};
+
+// Runs every separator pass described above except the final fallback.
+const markRepeatedBlocks = (lines: string[]): string[] => {
   const counts = new Map<string, number>();
   const firstIndex = new Map<string, number>();
   const lastIndex = new Map<string, number>();
@@ -245,8 +257,8 @@ export const insertChorusSeparators = (lines: string[]): string[] => {
   return insertSeparatorsForRepeatedLinePairs(withoutExtraSplits);
 };
 
-// A separator is never allowed to be the very first or very last element of
-// the output, even if the top or bottom winner's first/last occurrence is
+// The separator passes never leave a separator as the very first or very last
+// element of their output, even if the top or bottom winner's first/last occurrence is
 // the first/last line - so strip one off either end if present.
 const trimBoundarySeparators = (result: string[]): string[] => {
   if (result[0] === CHORUS_SEPARATOR) {
